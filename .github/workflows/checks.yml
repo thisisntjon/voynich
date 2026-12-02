@@ -24,6 +24,6 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements-lock-py313.txt pytest
       - name: Pre-registration stubs
-        run: python tools/verify_stubs.py | tail -n 3
+        run: python tools/verify_stubs.py
       - name: Tests
         run: python -m pytest -q -rs tests
