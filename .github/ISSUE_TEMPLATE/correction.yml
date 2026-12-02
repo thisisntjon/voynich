@@ -1,0 +1,32 @@
+name: Report an error
+description: A wrong number, a wrong row, a misread source, missing credit or an overstated claim.
+title: "Correction: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Corrections are logged in CORRECTIONS.md with credit to whoever reported them (by the name you give here), and the record says which conclusions change and which do not.
+  - type: input
+    id: where
+    attributes:
+      label: Where is the error?
+      description: File path, claim id (c-NNN), finding (F-NN), folio and line, or a site URL. A commit-pinned GitHub link is best.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can we check it?
+      description: The command, script, scan region or source page that shows it. Paste output if you have it.
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Name or handle as you want it to appear. Leave blank to be credited by your GitHub handle.
