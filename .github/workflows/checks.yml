@@ -1,0 +1,29 @@
+# Offline checks a visitor can rely on: every pre-registration stub verifies (or is
+# explained), and the test suite runs. Third-party transliterations are not fetched here,
+# so tests that need them are reported as skipped; run tools/fetch_data.py locally for those.
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: record
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-lock-py313.txt pytest
+      - name: Pre-registration stubs
+        run: python tools/verify_stubs.py
+      - name: Tests
+        run: python -m pytest -q -rs tests

@@ -1,0 +1,34 @@
+name: Report a rerun
+description: You reran a script or a finding, in this code or your own. Matches and mismatches are both useful.
+title: "Rerun: "
+labels: [reproduction]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: Which result?
+      description: Finding id, claim id or script name.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Same numbers
+        - Same conclusion, different numbers
+        - Different conclusion
+        - Could not run it
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup and output
+      description: Python version, transliteration file and its sha256 (fetch_data.py prints it), your code if independent, and the output.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?

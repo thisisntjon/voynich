@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Current findings register (updated after this snapshot)
+    url: https://simoneresearch.com/research/voynich/reference/findings/
+    about: Results added since the 19 October snapshot, with their status and next test.
+  - name: Voynich reference (credited records, searchable)
+    url: https://simoneresearch.com/research/voynich/reference/
+    about: Look up a source, transcription, theory or earlier claim before re-deriving it.

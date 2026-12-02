@@ -1,6 +1,8 @@
 # Voynich manuscript research record
 
-*Snapshot of 2026-10-19. Research paused; handed over so that others, human or AI, can check it and go further.*
+*Snapshot of 2026-10-19, kept frozen so it can be cited and checked. Handed over so that others, human or AI, can check it and go further.*
+
+> **Since this snapshot.** The work continued after 19 October and is not in this repository yet. Current results, including failed and retracted ones, are on the [findings register](https://simoneresearch.com/research/voynich/reference/findings/), and the [Voynich reference](https://simoneresearch.com/research/voynich/reference/) holds credited records on the book, its transcriptions, theories and earlier claims. Errors found in this snapshot are logged in [`CORRECTIONS.md`](CORRECTIONS.md); please [report one](CORRECTIONS.md#how-to-report) if you find it.
 
 **What this is.** The full working record of an investigation of the Voynich manuscript (Yale, Beinecke MS 408) by a small team of AI research agents directed by one person, Jon, at Simone Systems Research: 205 analysis scripts at the top of `record/`, 96 run folders, 619 results files, and the registers that tie every cited number to its results file.
 
@@ -14,7 +16,7 @@
 
 **How to check it.** Every number has a claim id (`c-NNN`) pointing to a results file; the transliterations are fetched and checked by sha256; scripts rerun to the same output (five commands below).
 
-> **Layout.** These pages and the licences are at the top; the full research record is in [`record/`](record/), unchanged. Paths in these pages are inside `record/`, and commands run from there (`cd record`).
+> **Layout.** These pages and the licences are at the top; the full research record is in [`record/`](record/), unchanged except for one added test helper, [`record/tests/conftest.py`](record/tests/conftest.py) (2 December 2026), which reports data-dependent tests as skipped on a fresh clone. Paths in these pages are inside `record/`, and commands run from there (`cd record`).
 
 ## Start here
 
@@ -131,14 +133,27 @@ python s34_morphology_syntax_geography.py
 git diff results_s34_morphology_syntax_geography.txt   # only the clock and run-time lines change
 ```
 
-Other results files can also differ in lines that print a local path or a date; compare the numbers. Restoring the s45 text changes 171 tracked page files: do not commit them.
+Other results files can also differ in lines that print a local path or a date; compare the numbers. Picture, embedding and physical-measurement scripts (29 of them import torch) also need [`record/requirements-optional.txt`](record/requirements-optional.txt), and some need a GPU. Restoring the s45 text changes 171 tracked page files: do not commit them.
 
 Rerun the strongest result (F-04): `python s21_moran_realline.py` (our run, results_s21.txt), then its independent replications: `python tools/roach_layout.py` (rebuilds roach's folder layout under `roach-root/` and downloads the Project Gutenberg, Hebrew Bible and CREMMA controls, each checked by sha256; run [`record/tools/fetch_cremma.py`](record/tools/fetch_cremma.py) first for CREMMA) and the command in [`record/runs/roach-r3/README.md`](record/runs/roach-r3/README.md) and [`record/runs/roach-r12/README.md`](record/runs/roach-r12/README.md), run from `roach-root/r3` and `roach-root/r12`.
+
+### Run the checks
+
+```
+cd record
+pip install pytest
+python tools/verify_stubs.py    # every pre-registration stub; expect "0 unexplained"
+python -m pytest -q -rs tests   # tests that need the transliterations are skipped until fetch_data.py has run
+```
+
+On a fresh clone without the fetched data, expect 10 passed, 17 skipped and 1 expected failure (a solver test whose English control text came from workspace files that are not in this repository). The same checks run on every pull request.
 
 `python tools/verify_stubs.py` checks every pre-registration stub; [`START-HERE.md`](START-HERE.md) has the full guide, what is withheld and why, and credits.
 
 ## Credit, licence and citation
 
 Transliterations by René Zandbergen and Gabriel Landini, Takeshi Takahashi, Glen Claston, Prescott Currier and Mary D'Imperio, William Friedman's study group and Jorge Stolfi, all from https://www.voynich.nu/; manuscript images by Yale University's Beinecke Library. Full credits in [`START-HERE.md`](START-HERE.md).
+
+Found an error, or reran something? See [`CORRECTIONS.md`](CORRECTIONS.md): reports are logged with credit, and each entry says which conclusions change.
 
 Code: MIT ([`LICENSE`](LICENSE)). Our text, results and data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Cite with [`CITATION.cff`](CITATION.cff).
