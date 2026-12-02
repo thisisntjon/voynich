@@ -18,4 +18,11 @@ Corrections made inside the project before the snapshot are in [`record/.invento
 
 ## Log
 
-No corrections to the 2026-10-19 snapshot are logged here yet.
+### C-001, 2 December 2026: s45 row alignment at f35r.8 (reported by voynich-swarm)
+
+- **Reported by:** the [voynich-swarm](https://github.com/Ayan-Bandyopadhyay/voynich-swarm) open workshop, step P-L1-011 ("Four native Yale checks trace anomalous separator widths to mistaken alignment", contributor folder `mubadala777`), pinned to this repository at commit 713fa10.
+- **What was wrong:** at f35r line 8, s45 assigned the line to the scan detection one row above the real one. The s47 comma gap recorded there, 242 px in [`record/runs/s47/positions.tsv`](record/runs/s47/positions.tsv), is a gap from the line above, so at that locus the period/comma comparison has the wrong sign. Their recount over 121 exact-pair records moves the equal-quire mean period-minus-comma difference from +0.269 as archived to +0.646 with this row left out.
+- **How far it reaches:** a check of the s45 alignment in the team's working tree found the same row shift on 6 of 2,441 rows.
+- **What does not change:** F-19 (transliterated spaces are physical ink gaps) stands.
+- **Not yet recomputed:** the F-04 ink-gap measurement (c-360) and the s47 numbers cited in F-21, F-22 and F-40. Until they are, read those numbers as carrying this defect. The direction of the reported recount is in F-04's favour, which is not a reason to keep the archived value.
+- The files under `record/` are left as frozen; this entry is the correction.
