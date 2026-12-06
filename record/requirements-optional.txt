@@ -4,7 +4,7 @@ numba==0.64.0
 torch>=2.11
 transformers==4.57.5
 # Used by some analysis and physical-measurement scripts (versions from the project's 3.11 environment where recorded).
-pillow==12.1.0
+pillow==13.0.0
 statsmodels==0.15.0
 networkx==3.6.1
 opencv-python  # tools/segment_scans.py and scan work; version not recorded
