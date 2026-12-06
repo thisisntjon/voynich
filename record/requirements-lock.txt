@@ -5,7 +5,7 @@ joblib==1.5.3
 narwhals==2.15.0
 numpy==2.4.6
 openpyxl==3.1.5
-pypdf==6.11.0
+pypdf==6.21.4
 PyYAML==6.0.3
 scikit-learn==1.8.0
 scipy==1.17.0
